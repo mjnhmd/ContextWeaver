@@ -10,18 +10,12 @@ import {
 } from '../chunking/index.js';
 import { readFileWithEncoding } from '../utils/encoding.js';
 import { sha256 } from './hash.js';
-import { getLanguage } from './language.js';
+import { canUsePlainTextFallback, getLanguage } from './language.js';
 
 /**
  * 大文件阈值（字节）
  */
 const MAX_FILE_SIZE = 100 * 1024; // 500KB
-
-/**
- * 需要兜底分片支持的目标语言集合
- * 这些语言的文件即使 AST 解析失败也会使用行分片保证可检索
- */
-const FALLBACK_LANGS = new Set(['python', 'go', 'rust', 'java', 'markdown', 'json']);
 
 /**
  * 检查 JSON 文件是否应该跳过索引
@@ -255,8 +249,8 @@ async function processFile(
       }
     }
 
-    // 兜底分片：对 FALLBACK_LANGS 语言，如果 AST 分片失败或返回空，使用行分片
-    if (chunks.length === 0 && FALLBACK_LANGS.has(language)) {
+    // 兜底分片：允许文本型语言在没有 AST 分片结果时仍可检索
+    if (chunks.length === 0 && canUsePlainTextFallback(language)) {
       chunks = splitter.splitPlainText(content, relPath, language);
     }
 

@@ -123,8 +123,13 @@ describe('scanner filter', () => {
 
   it('rejects file types that are not in the retrievable chunk allowlist', async () => {
     expect(isAllowedFile('src/app.ts')).toBe(true);
-    expect(isAllowedFile('scripts/dev.sh')).toBe(false);
-    expect(isAllowedFile('config/site.yaml')).toBe(false);
+    expect(isAllowedFile('src/App.cs')).toBe(true);
+    expect(isAllowedFile('app/src/main/java/MainActivity.kt')).toBe(true);
+    expect(isAllowedFile('app/src/main/res/layout/activity_main.xml')).toBe(true);
+    expect(isAllowedFile('app/build.gradle')).toBe(true);
+    expect(isAllowedFile('config/site.yaml')).toBe(true);
+    expect(isAllowedFile('scripts/dev.sh')).toBe(true);
+    expect(isAllowedFile('notes/plain.txt')).toBe(false);
   });
 
   it('does not allow includePatterns to re-include gitignored files', async () => {

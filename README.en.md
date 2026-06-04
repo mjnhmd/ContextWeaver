@@ -148,6 +148,15 @@ ContextWeaver uses Tree-sitter to provide native AST parsing support for the fol
 | C++        | Yes         | Yes               | `.cpp`, `.hpp`, `.cc`, `.cxx` |
 | C#         | Yes         | Yes               | `.cs`                         |
 
+For text-based files that do not have Tree-sitter grammars wired in yet, ContextWeaver falls back to line-based plain-text chunks so important configs, UI descriptions, and scripts remain retrievable:
+
+| Category          | File Extensions                                 |
+| ----------------- | ----------------------------------------------- |
+| Android           | `.kt`, `.kts`, `.xml`, `.gradle`, `.properties` |
+| Config and data   | `.yaml`, `.yml`, `.toml`, `.jsonc`              |
+| Web and documents | `.html`, `.htm`, `.css`, `.scss`, `.sass`, `.less`, `.mdx` |
+| Scripts and specs | `.sh`, `.bash`, `.zsh`, `.sql`, `.proto`, `.graphql`, `.gql` |
+
 ## Acknowledgements
 
 - [Linux DO](https://linux.do/) - An amazing technical community inspired this project

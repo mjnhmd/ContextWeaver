@@ -158,6 +158,15 @@ ContextWeaver 通过 Tree-sitter 原生支持以下编程语言的 AST 解析：
 | C++        | ✅       | ✅          | `.cpp`, `.hpp`, `.cc`, `.cxx` |
 | C#         | ✅       | ✅          | `.cs`                         |
 
+对于暂未接入 Tree-sitter 语法的文本型文件，ContextWeaver 会使用纯文本行分片兜底索引，保证代码库中的关键配置、UI 描述与脚本仍可被检索：
+
+| 类型        | 文件扩展名                                      |
+| ----------- | ----------------------------------------------- |
+| Android     | `.kt`, `.kts`, `.xml`, `.gradle`, `.properties` |
+| 配置与数据  | `.yaml`, `.yml`, `.toml`, `.jsonc`              |
+| Web 与文档  | `.html`, `.htm`, `.css`, `.scss`, `.sass`, `.less`, `.mdx` |
+| 脚本与协议  | `.sh`, `.bash`, `.zsh`, `.sql`, `.proto`, `.graphql`, `.gql` |
+
 ## 致谢
 
 - [Linux DO](https://linux.do/) - 本项目的大量灵感来自这个非常哇塞的技术社区~
